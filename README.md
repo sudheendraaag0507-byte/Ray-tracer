@@ -59,7 +59,7 @@ cam.focal_distance = 10.0;     // distance to the perfectly sharp plane
 cam.render(world);
 ```
 
-## Multithreading
+## Multi-Threading
 
 | Threads | Samples per pixel| Render time | Speed up | Efficiency |
 |---|---|---|---|---|
