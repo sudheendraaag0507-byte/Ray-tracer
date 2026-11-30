@@ -108,10 +108,8 @@ The hit test intersects the whole sphere and then keeps only roots on the cap si
 
 ## Roadmap
 
-- [ ] Multithreading with OpenMP, plus a thread-scaling table
 - [ ] BVH for faster intersection (*The Next Week*)
 - [ ] Importance sampling and PDFs (*The Rest of Your Life*)
-- [ ] Convex lens, built as the intersection of two spheres
 - [ ] GPU port (CUDA or compute shaders) with a CPU vs GPU speedup table
 
 ## Credits
