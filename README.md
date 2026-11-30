@@ -59,13 +59,15 @@ cam.focal_distance = 10.0;     // distance to the perfectly sharp plane
 cam.render(world);
 ```
 
-## Performance
+## MultiThreading
 
-| Resolution | Samples per pixel | Max depth | Threads | Hardware | Render time |
-|---|---|---|---|---|---|
-| TODO | TODO | TODO | 1 | TODO | TODO |
-
-Multithreaded results will be added once the OpenMP version is done.
+| Threads | Samples per pixel| Render time | Speed up | Efficiency |
+|---|---|---|---|---|
+| 1 | 100 | 856 | 1.0x | 100% |
+| 2 | 100 | 957 | 0.89x | 44% |
+| 4 | 100 | 543 | 1.57x | 39% |
+| 6 | 100 | 264 | 3.24x | 34% |
+| 12 | 100 | 80 | 10.7x | 89% |
 
 ## How it works
 
