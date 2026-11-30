@@ -24,7 +24,7 @@ inline vec3 refracted_ray(const hit_rec& hit_point_data, const vec3& i_ray , con
 
 class material {
 	public:
-		~material() = default;
+		virtual ~material() = default;
 
 		virtual bool scatter_ray(const ray& incident_ray, ray& scattered, color& attenuation, hit_rec& incident_ray_data) const {
 			return false;
@@ -54,14 +54,15 @@ class lambertian : public material {
 class metal : public material {
 private:
 	color albedo;
-
+	double fuzz;
 public:
 
-	metal(const color albedo) : albedo(albedo) {}
+	metal(const color albedo , const double fuzz) : albedo(albedo) , fuzz(fuzz) {}
 
 	bool scatter_ray(const ray& incident_ray, ray& scattered, color& attenuation, hit_rec& incident_ray_data)const override {
 		auto reflected = reflected_ray(incident_ray_data,incident_ray);
-		scattered = ray(incident_ray_data.p, reflected);
+		auto final = unit_vector(reflected) + fuzz * unit_vector(random_vector());
+		scattered = ray(incident_ray_data.p, final);
 		attenuation = albedo;
 		return true;
 	}

@@ -5,7 +5,7 @@
 #include <hittable_list.h>
 #include <material.h>
 
-std::ofstream out("randomImage.ppm");
+std::ofstream out{"randomImage.ppm"};
 class camera {
 	public:
 		int image_width = 2022;
@@ -24,26 +24,40 @@ class camera {
 
 		void render(const hit_list& world) {
 			initialize();
+			
 			aliasing_constant = 1.0f / sample_rate;
 			out << "P3\n" << image_width << " " << image_hieght << "\n255\n";
+			
+			//color buffer
+			std::vector<color> buffer(image_width * image_hieght);
 
-			//#pragma omp parallel for schedule(dynamic, 4)
-			for (int i = 0; i < image_hieght; i++) {
-				
-				for (int j = 0; j < image_width; j++) {
-					ray new_ray;
-					color aliasing_sample(0,0,0);
-					color new_color;
+			double t1 = omp_get_wtime();
+			#pragma omp parallel for num_threads(6) schedule(dynamic,4)
+				for (int i = 0; i < image_hieght; i++) {
 					
-					for (int sampleNumber = 0; sampleNumber < sample_rate; sampleNumber++) {
-						new_ray = get_ray_color(i,j);
-						new_color = rayColor(new_ray,max_depth,world);
-						aliasing_sample += new_color;
+					for (int j = 0; j < image_width; j++) {
+						ray new_ray;
+						color aliasing_sample(0,0,0);
+						color new_color;
+					
+						for (int sampleNumber = 0; sampleNumber < sample_rate; sampleNumber++) {
+							new_ray = get_ray_color(i,j);
+							new_color = rayColor(new_ray,max_depth,world);
+							aliasing_sample += new_color;
+						}
+						buffer[i*image_width + j] = aliasing_constant * aliasing_sample;
 					}
-					pixelWrite(out, aliasing_constant * aliasing_sample);
 				}
-			}
+				double t2 = omp_get_wtime();
 
+				std::cout << t2 - t1 << "\n";
+
+				double t3 = omp_get_wtime();
+			for (int i = 0; i < image_hieght * image_width ; i++) {
+				pixelWrite(out,buffer[i]);
+			}
+			double t4 = omp_get_wtime();
+			std::cout << t4 - t3 << "\n";
 			out.close();
 		}
 

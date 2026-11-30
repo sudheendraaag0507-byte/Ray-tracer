@@ -10,8 +10,8 @@ class hit_rec {
 	public:
 	double t;
 	point3 p;
-	shared_ptr<material> mat;
-	shared_ptr<material> bmat;
+	const material* mat;
+	const material* bmat;
 	vec3 normal;
 	bool out;
 

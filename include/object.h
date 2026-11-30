@@ -7,7 +7,7 @@
 class sphere : public hittable {
 public:
 
-	sphere(const point3& c, double r, const shared_ptr<material> mat) : centre(c), radius(std::fmax(0, r)) , mat(mat){}
+	sphere(const point3& c, double r, const shared_ptr<material>& mat) : centre(c), radius(std::fmax(0, r)) , mat(mat){}
 
 	bool hit(const ray& r, hit_rec& rey, double t_min, double t_max)const override {
 		auto a = dot(r.direction(), r.direction());
@@ -27,8 +27,8 @@ public:
 
 		rey.t = root;
 		rey.p = r.moveBy(root);
-		rey.mat = mat;
-		rey.bmat = mat;
+		rey.mat = mat.get();
+		rey.bmat = mat.get();
 		
 		auto normal = (rey.p - centre) / radius;
 		rey.faceout(normal, r);
@@ -45,7 +45,7 @@ private:
 
 class concave_mirror : public hittable {
 	public:
-		concave_mirror(const point3& centre , const vec3& direction , const double radius , const double radius_mirror, const shared_ptr<material> mat) : direction(direction) , centre(centre) , mat(mat) , radius(radius) , radius_mirror(radius_mirror){}
+		concave_mirror(const point3& centre , const vec3& direction , const double radius , const double radius_mirror, const shared_ptr<material>& mat) : direction(direction) , centre(centre) , mat(mat) , radius(radius) , radius_mirror(radius_mirror){ bmat = make_shared<lambertian>(color(0.05, 0.05, 0.05));  }
 
 		bool hit(const ray& r, hit_rec& rey, double t_min, double t_max) const override {
 			auto constant = std::sqrt(radius * radius - radius_mirror * radius_mirror);
@@ -66,8 +66,9 @@ class concave_mirror : public hittable {
 
 				rey.t = root;
 				rey.p = p;
-				rey.mat = mat;
-				rey.bmat = make_shared<lambertian>(color(0.05,0.05,0.05));
+				rey.mat = mat.get();
+				
+				rey.bmat = bmat.get();
 				rey.faceout((p - centre) / radius, r);
 				return true;
 			}
@@ -80,11 +81,12 @@ class concave_mirror : public hittable {
 		double radius;
 		double radius_mirror;
 		shared_ptr<material> mat;
+		shared_ptr<material> bmat;
 };
 
 class convex_lens : public hittable {
 	public:
-		convex_lens(double n , double aperture_hieght , point3 position , vec3 direction , double focal_length , shared_ptr<material> mat) : hieght(aperture_hieght) , position(position) , mat(mat) , direction(direction) , focal_length(focal_length) {
+		convex_lens(double n , double aperture_hieght , point3 position , vec3 direction , double focal_length , shared_ptr<material>& mat) : hieght(aperture_hieght) , position(position) , mat(mat) , direction(direction) , focal_length(focal_length) {
 			radius = 2 * (n-1) * focal_length;
 			hieght = std::fmin(radius,hieght);
 		}
@@ -135,8 +137,8 @@ class convex_lens : public hittable {
 
 				rey.t = root;
 				rey.p = p;
-				rey.mat = mat;
-				rey.bmat = mat;
+				rey.mat = mat.get();
+				rey.bmat = mat.get();
 				rey.faceout((p - centre) / (radius) , r);
 				return true;
 			}
@@ -151,11 +153,12 @@ class convex_lens : public hittable {
 		double focal_length;
 		double radius;
 		shared_ptr<material> mat;
+		
 };
 
 class plane_mirror : public hittable {
 	public:
-		plane_mirror(const point3& centre, const vec3& normal, double radius, shared_ptr<material> mat) : centre(centre), normal(unit_vector(normal)), radius(radius), mat(mat) {}
+		plane_mirror(const point3& centre, const vec3& normal, double radius, shared_ptr<material>& mat) : centre(centre), normal(unit_vector(normal)), radius(radius), mat(mat) { bmat = make_shared<lambertian>(color(0.05, 0.05, 0.05)); }
 
 		bool hit(const ray& r, hit_rec& rey, double t_min, double t_max) const override {
 			auto denom = dot(r.direction(), normal);
@@ -167,8 +170,8 @@ class plane_mirror : public hittable {
 			if (dot(q, q) > radius * radius) return false;           
 			rey.t = t; 
 			rey.p = p; 
-			rey.mat = mat;
-			rey.bmat = make_shared<lambertian>(color(0.05, 0.05, 0.05));
+			rey.mat = mat.get();
+			rey.bmat = bmat.get();
 			rey.faceout(normal, r);
 			return true;
 		}
@@ -177,5 +180,6 @@ class plane_mirror : public hittable {
 		vec3 normal ;
 		point3 centre ;
 		shared_ptr<material> mat ;
+		shared_ptr<material> bmat;
 
 };

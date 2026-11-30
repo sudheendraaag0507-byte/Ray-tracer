@@ -21,7 +21,8 @@ void pixelWrite(std::ostream& out,const color& pixel) {
     int rbyte = int(255.999 * clamp(r,0.0,1.0));
     int gbyte = int(255.999 * clamp(g, 0.0, 1.0));
     int bbyte = int(255.999 * clamp(b, 0.0, 1.0));
-
+    
+    
     // Write out the pixel color components.
     out << rbyte << ' ' << gbyte << ' ' << bbyte << '\n';
 }
