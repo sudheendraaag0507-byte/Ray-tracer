@@ -61,13 +61,13 @@ cam.render(world);
 
 ## Multi-Threading
 
-| Threads | Samples per pixel| Render time | Speed up | Efficiency |
+| Threads | Samples per pixel | Render time (s) | Speed up | Efficiency |
 |---|---|---|---|---|
-| 1 | 100 | 856 | 1.0x | 100% |
-| 2 | 100 | 957 | 0.89x | 44% |
-| 4 | 100 | 543 | 1.57x | 39% |
-| 6 | 100 | 264 | 3.24x | 34% |
-| 12 | 100 | 80 | 10.7x | 89% |
+| 1 | 100 | 561 | 1x | 100% |
+| 2 | 100 | 278.3 | 2.02x | 101% |
+| 4 | 100 | 141.6 | 3.96x | 99% |
+| 6 | 100 | 93.9 | 5.98x | 100% |
+| 12 | 100 | 79.7 | 7.04x | 59% |
 
 ## How it works
 
