@@ -18,6 +18,8 @@ A Monte Carlo path tracer written from scratch in C++. I built it while followin
 - Positionable camera with adjustable field of view
 - Defocus blur (depth of field)
 - Concave mirror, a spherical cap with a configurable aperture (my own addition)
+- multithreaded rendering loop.
+- includes BVH optimization.
 
 ## Build and run
 
@@ -69,6 +71,20 @@ cam.render(world);
 | 6 | 100 | 93.9 | 5.98x | 100% |
 | 12 | 100 | 79.7 | 7.04x | 59% |
 
+## BVH
+
+| Objects | No BVH (s) | BVH (s) | Speed up |
+|---|---|---|---|
+| 40 | 0.51 | 0.28 | 1.82x |
+| 144 | 1.41 | 0.47 | 2.99x |
+| 486 | 4.91 | 0.75 | 6.57x |
+| 1936 | 18.3 | 0.97 | 18.96x |
+| 7745 | 80.36 | 1.27 | 63.23x |
+#### note:- this run was done with 16 threads 
+## OpenMP and BVH analysis chart
+
+<img width="2400" height="1800" alt="renderer_performance_summary" src="https://github.com/user-attachments/assets/7de6cc46-536e-46cb-ba32-2ebf46aa1c17" />
+
 ## How it works
 
 notes on the reasoning behind each step are in `docs/A_CPU_path_tracer_in_C.docx`. Here is the short version, in the order a ray travels.
@@ -108,7 +124,6 @@ The hit test intersects the whole sphere and then keeps only roots on the cap si
 
 ## Roadmap
 
-- [ ] BVH for faster intersection (*The Next Week*)
 - [ ] Importance sampling and PDFs (*The Rest of Your Life*)
 - [ ] GPU port (CUDA or compute shaders) with a CPU vs GPU speedup table
 
