@@ -59,13 +59,15 @@ cam.focal_distance = 10.0;     // distance to the perfectly sharp plane
 cam.render(world);
 ```
 
-## Performance
+## Multi-Threading
 
-| Resolution | Samples per pixel | Max depth | Threads | Hardware | Render time |
-|---|---|---|---|---|---|
-| TODO | TODO | TODO | 1 | TODO | TODO |
-
-Multithreaded results will be added once the OpenMP version is done.
+| Threads | Samples per pixel | Render time (s) | Speed up | Efficiency |
+|---|---|---|---|---|
+| 1 | 100 | 561 | 1x | 100% |
+| 2 | 100 | 278.3 | 2.02x | 101% |
+| 4 | 100 | 141.6 | 3.96x | 99% |
+| 6 | 100 | 93.9 | 5.98x | 100% |
+| 12 | 100 | 79.7 | 7.04x | 59% |
 
 ## How it works
 
@@ -106,10 +108,8 @@ The hit test intersects the whole sphere and then keeps only roots on the cap si
 
 ## Roadmap
 
-- [ ] Multithreading with OpenMP, plus a thread-scaling table
 - [ ] BVH for faster intersection (*The Next Week*)
 - [ ] Importance sampling and PDFs (*The Rest of Your Life*)
-- [ ] Convex lens, built as the intersection of two spheres
 - [ ] GPU port (CUDA or compute shaders) with a CPU vs GPU speedup table
 
 ## Credits
